@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>UX Studio: UI/UX Designer in 4 Hours</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f6;--sf:#fff;--ink:#1c2230;--mu:#667085;--ln:#dde1e8;--ac:#3347d6;--ok:#16794c;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--sf:#1d212b;--ink:#e8ebf2;--mu:#98a2b3;--ln:#323847;--ac:#9aa7ff;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#14171f;--sf:#1d212b;--ink:#e8ebf2;--mu:#98a2b3;--ln:#323847;--ac:#9aa7ff;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+#app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:var(--sf);border-right:1px solid var(--ln);padding:16px 10px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+nav b{display:block;font:600 18px Fraunces,Georgia,serif;margin:0 8px 14px}
+nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+nav a.on{background:var(--ac);color:var(--sf)}nav a span{opacity:.7}
+main{padding:24px;max-width:980px;width:100%}
+h1{font:600 28px Fraunces,Georgia,serif;margin:0}h2{font-size:17px;margin:22px 0 8px}h3{margin:0 0 6px;font-size:15px}
+.mu{color:var(--mu);margin:2px 0 14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:10px 0}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.btn,button{font:inherit;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover,button:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);color:var(--sf);border-color:var(--ac)}.btn.ok{border-color:var(--ok);color:var(--ok)}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;width:100%}
+label{font-size:13px;color:var(--mu);display:block;margin-top:8px}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.chip{display:inline-block;padding:6px 10px;margin:4px;border:1px solid var(--ln);border-radius:20px;background:var(--sf);cursor:grab}
+.chip.sl{outline:2px solid var(--ac)}.chip.ok{border-color:var(--ok)}.chip.no{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.zone{min-height:90px;border:2px dashed var(--ln);border-radius:12px;padding:8px}
+.ck{color:var(--mu)}.ck.y{color:var(--ok)}.ck.y:before{content:"✓ "}.ck:not(.y):before{content:"○ "}
+.bd{color:var(--bad)}.gd{color:var(--ok)}
+.wrap{overflow:auto;border:1px solid var(--ln);border-radius:8px}
+#cv{position:relative;width:720px;height:560px;background:var(--sf)}
+.el{position:absolute;border:1.5px solid var(--mu);background:var(--sf);font-size:12px;padding:4px 6px;overflow:hidden;cursor:move;touch-action:none;user-select:none}
+.el span{white-space:pre-wrap;pointer-events:none}
+.el.sel{outline:2px solid var(--ac);overflow:visible}
+.t-Button{background:var(--ink);color:var(--sf);text-align:center;border-radius:6px}
+.t-Image{background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 8px,var(--ln) 8px,var(--ln) 9px)}
+.t-Input{color:var(--mu);border-radius:4px}
+.rz{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;background:var(--ac);cursor:nwse-resize}
+.pv .sel{outline:none}.pv .rz{display:none}.pv .el{cursor:default}
+.pg{border:1px solid var(--ln);border-radius:10px;padding:14px;background:#fff;color:#222}.pg.nf *:focus{outline:none}
+.pg button,.pg input{width:auto;background:#fff;color:#222;border:1px solid #bbb}
+.tr{display:flex;gap:6px;align-items:center;padding:3px 0}.tr b{flex:1}
+.tr button{padding:1px 8px}
+.fe{position:absolute;display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap;cursor:default;touch-action:none;user-select:none}.fe.fs{outline:2px solid #3347d6}.pvf .fs{outline:none}#fc{background:var(--bg)}
+@media(max-width:720px){.f3{grid-template-columns:1fr!important}#app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--ln)}nav b{width:100%}main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const T=[["home","Dashboard",0],["uiux","UI vs UX",20],["persona","Personas",25],["journey","Journey map",30],["wire","Wireframing",45],["usab","Usability",30],["a11y","Accessibility",25],["ia","Navigation & IA",25],["figma","Figma basics",20],["quiz","Interview prep",10],["final","Final challenge",10]];
+const IA0=[["Home",0],["Products",0],["Electronics",1],["Fashion",1],["Accessories",1],["Cart",0],["Support",0],["Profile",0],["Settings",1],["Order history",2],["Addresses",1]];
+let S;try{S=JSON.parse(localStorage.getItem("uxs"))}catch(e){}
+S=S||{};S.done=S.done||{};S.wf=S.wf||[];S.per=S.per||{n:"Asha",age:"34",job:"Product manager",goals:"Buy gifts quickly",needs:"Clear prices, fast checkout",frus:"Surprise fees, long forms",tech:4,beh:"Shops on phone during commute"};S.ia=S.ia||IA0.map(x=>x.slice());S.ans=S.ans||{};S.us=S.us||{};S.a=S.a||{fs:11};S.je=S.je||{};S.jp=S.jp||{};S.cls=S.cls||{};
+const save=()=>{try{localStorage.setItem("uxs",JSON.stringify(S))}catch(e){}};
+const main=document.getElementById("main"),$=s=>document.querySelector(s);
+const V={};let cur=location.hash.slice(1);if(!V[cur]&&!T.some(t=>t[0]==cur))cur="home";
+function mark(id){S.done[id]=!S.done[id];save();go()}
+function autodone(id){if(!S.done[id]){S.done[id]=1;save();nav()}}
+const dbtn=id=>`<p><button class="btn ${S.done[id]?"ok":"pri"}" onclick="mark('${id}')">${S.done[id]?"Completed ✓ (undo)":"Mark topic complete"}</button></p>`;
+const head=(t,m,s)=>`<h1>${t}</h1><p class=mu>${m} min · ${s}</p>${th(cur)}`;
+const dn=()=>T.slice(1).filter(t=>S.done[t[0]]).length;
+function nav(){$("#nav").innerHTML="<b>UX Studio</b>"+T.map(t=>`<a href="#${t[0]}" class="${t[0]==cur?"on":""}">${t[1]}<span>${S.done[t[0]]?"✓":t[2]?t[2]+"m":""}</span></a>`).join("")}
+function go(){cur=location.hash.slice(1)||"home";if(!V[cur])cur="home";nav();V[cur]();scrollTo(0,0)}
+addEventListener("hashchange",go);
+
+V.home=()=>{const q=Object.keys(S.ans).filter(k=>S.ans[k].r).length,rd=Math.round(dn()/10*60+q/Q.length*40);
+main.innerHTML=head("UI/UX Designer · 4 hours","240","Learn by doing: every topic has a sandbox, a challenge and interview questions.")+
+`<div class=g><div class=card><h3>Progress</h3><div class=bar><i style="width:${dn()/10*100}%"></i></div><p>${dn()} of 10 topics complete</p></div>
+<div class=card><h3>Wireframe elements</h3><p style="font-size:26px;margin:0">${S.wf.length}</p></div>
+<div class=card><h3>Interview readiness</h3><div class=bar><i style="width:${rd}%"></i></div><p>${rd}%</p></div></div>
+<h2>Start with a topic</h2><div class=g>${T.slice(1).map(t=>`<a class=card href="#${t[0]}" style="color:inherit;text-decoration:none"><h3>${t[1]} ${S.done[t[0]]?"✓":""}</h3><span class=mu>${t[2]} min</span></a>`).join("")}</div>
+<p><button onclick="if(confirm('Erase all progress and restart?')){S={};try{localStorage.removeItem('uxs')}catch(e){}location.reload()}">Reset all progress</button></p>`};
+
+/* UI vs UX */
+const CH=[["Low-contrast grey button text","UI"],["Checkout has 6 steps","UX"],["Buttons labelled “Go” and “OK”","Both"],["Inconsistent fonts across pages","UI"],["Cannot find order history","UX"],["Tiny tap targets on mobile","Both"]];
+let ver="A",stp=0,sl=null;
+const SH={A:["Shop now?","Go","Next","OK","Proceed","Done?"],B:["Review cart","Pay now"]};
+V.uiux=()=>{const s=SH[ver];
+main.innerHTML=head("UI vs UX",20,"UI is how it looks. UX is how it works.")+
+`<div class=card><button class="btn ${ver=="A"?"pri":""}" onclick="ver='A';stp=0;V.uiux()">Version A</button> <button class="btn ${ver=="B"?"pri":""}" onclick="ver='B';stp=0;V.uiux()">Version B</button>
+<div style="margin:12px 0;padding:18px;border-radius:12px;color:${ver=="A"?"#fff":"inherit"};background:${ver=="A"?"linear-gradient(135deg,#7c3aed,#ec4899)":"var(--bg)"}">
+<h3>${ver=="A"?"✨ LUXE ✨":"Bloom Shop"}</h3><p>${ver=="A"?"≡ ◇ ○ ▢ (no labels)":"Home · Products · Orders · Support"}</p>
+<button style="${ver=="A"?"background:#a78bfa;color:#c4b5fd;border:0":"background:var(--ac);color:var(--sf)"}" onclick="stp=Math.min(stp+1,${s.length});V.uiux()">${stp<s.length?s[stp]:"Finished"}</button>
+<p>Clicks so far: ${stp}${stp>=s.length?` · Checkout took ${s.length} clicks`:""}</p></div>
+<p class=mu>A looks striking but hides the way. B looks plainer and gets you there in 2 clicks. Try both.</p></div>
+<h2>Challenge: classify each problem (drag, or tap a chip then a box)</h2>
+<div class=card id=pool>${CH.map((c,i)=>S.cls[i]?"":`<span class=chip draggable=true data-i=${i}>${c[0]}</span>`).join("")}</div>
+<div class=g>${["UI","UX","Both"].map(z=>`<div class=zone data-z="${z}"><b>${z=="Both"?"UI + UX":z+" problem"}</b><br>${CH.map((c,i)=>S.cls[i]==z?`<span class="chip ok">✓ ${c[0]}</span>`:"").join("")}</div>`).join("")}</div>
+<p class=mu id=fb></p>${dbtn("uiux")}`;
+document.querySelectorAll(".chip[data-i]").forEach(c=>{c.ondragstart=e=>e.dataTransfer.setData("t",c.dataset.i);c.onclick=()=>{sl=c.dataset.i;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("sl"));c.classList.add("sl")}});
+document.querySelectorAll(".zone").forEach(z=>{z.ondragover=e=>e.preventDefault();const put=i=>{if(i==null)return;if(CH[i][1]==z.dataset.z){S.cls[i]=z.dataset.z;save();if(Object.keys(S.cls).length==6)autodone("uiux");sl=null;V.uiux()}else{$("#fb").textContent="Not quite: think about whether it is about looks, flow, or both.";const c=document.querySelector(`.chip[data-i="${i}"]`);c.classList.add("no");setTimeout(()=>c.classList.remove("no"),400)}};z.ondrop=e=>{e.preventDefault();put(e.dataTransfer.getData("t"))};z.onclick=()=>put(sl)})};
+
+/* Persona */
+const SP=[{n:"Riya",age:"20",job:"College student",goals:"Find cheap deals",needs:"Student discounts, quick UPI",frus:"Hidden delivery fees",tech:5,beh:"Compares prices on 3 apps"},{n:"Asha",age:"34",job:"Product manager",goals:"Buy gifts quickly",needs:"Clear prices, fast checkout",frus:"Long forms",tech:4,beh:"Shops on phone during commute"},{n:"Mr. Rao",age:"68",job:"Retired teacher",goals:"Order medicine and groceries",needs:"Large text, simple steps",frus:"Tiny buttons, jargon",tech:2,beh:"Asks family before paying online"}];
+const PF=[["n","Name"],["age","Age"],["job","Occupation"],["goals","Goals"],["needs","Needs"],["frus","Frustrations"],["beh","Behaviour"]];
+const pcard=()=>{const p=S.per;return `<div style="display:flex;gap:12px"><div style="width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--sf);display:grid;place-items:center;font-size:22px">${(p.n||"?")[0]}</div><div><h3>${p.n}, ${p.age}</h3><span class=mu>${p.job}</span></div></div><p><b>Goals:</b> ${p.goals}<br><b>Needs:</b> ${p.needs}<br><b class=bd>Frustrations:</b> ${p.frus}<br><b>Behaviour:</b> ${p.beh}<br><b>Tech familiarity:</b> ${"●".repeat(p.tech)}${"○".repeat(5-p.tech)}</p>`};
+V.persona=()=>{main.innerHTML=head("User personas",25,"Different shoppers need different designs.")+
+`<div>${SP.map((p,i)=>`<button class=btn onclick="S.per={...SP[${i}]};save();V.persona()">${p.job}</button>`).join(" ")}</div>
+<div class=g><div class=card>${PF.map(f=>`<label>${f[1]}<input data-k=${f[0]} value="${S.per[f[0]]}"></label>`).join("")}<label>Technology familiarity (1–5)<input type=range min=1 max=5 id=tech value=${S.per.tech}></label></div>
+<div class=card id=pc>${pcard()}</div></div>
+<p><button class="btn pri" onclick="S.per={n:'Kavya',age:'27',job:'Software tester',goals:'Order dinner quickly after work',needs:'Fast reorder, live tracking, clear total price',frus:'Late delivery, surprise charges, app crashes',tech:5,beh:'Orders on phone, reads reviews, uses offers'};save();V.persona()">Fill complete example (food-delivery app)</button></p><p class=mu>Challenge: edit the card into a persona for a food-delivery app, then mark the topic complete.</p>${dbtn("persona")}`;
+document.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{S.per[i.dataset.k]=i.value;save();$("#pc").innerHTML=pcard()});$("#tech").oninput=e=>{S.per.tech=+e.target.value;save();$("#pc").innerHTML=pcard()}};
+
+/* Journey */
+const J=[["Awareness","Sees an ad on social media","Looks interesting",4,"Ad links to the home page","Deep-link to the product",4],["Product search","Searches by keyword","Why so many results?",3,"No filters","Add filters and sort",4],["Product selection","Compares two items","Which one is better?",3,"No reviews or size guide","Show reviews",4],["Add to cart","Taps Add to cart","Did that work?",3,"No confirmation","Mini-cart confirmation",4],["Checkout","Fills a 12-field form","This is taking forever",1,"Forced sign-up, hidden fees","Guest checkout, 5 fields, fees upfront",4],["Payment","Enters card details","Is this safe?",2,"Unclear errors","UPI options, inline errors, trust badges",4],["Confirmation","Sees order number","Finally done",4,"No tracking link","Email and tracking link",5]];
+let js=4;const em=i=>S.je[i]??J[i][3];
+V.journey=()=>{const fx=S.fix,pt=(f,i)=>`${50+i*100},${135-f(i)*24}`,j=J[js],p=S.jp[js]||{p:j[4],o:j[5]};
+main.innerHTML=head("User journey map",30,"Tap a stage. Low points are where users give up.")+
+`<div class=card><svg viewBox="0 0 700 150" width=100% role=img aria-label="Emotion line across seven stages">${[1,2,3,4,5].map(n=>`<text x=4 y=${139-n*24} font-size=12 fill=currentColor>${"😣😕😐🙂😄"[n-1]}</text>`).join("")}
+<polyline fill=none stroke=var(--bad) stroke-width=3 points="${J.map((_,i)=>pt(em,i)).join(" ")}"/>${fx?`<polyline fill=none stroke=var(--ok) stroke-width=3 stroke-dasharray="6 4" points="${J.map((x,i)=>pt(i=>x[6],i)).join(" ")}"/>`:""}
+${J.map((x,i)=>`<circle cx=${50+i*100} cy=${135-em(i)*24} r=${i==js?9:6} fill=${em(i)<=2?"var(--bad)":"var(--ac)"} style="cursor:pointer" onclick="js=${i};V.journey()"/><text x=${50+i*100} y=148 font-size=10 text-anchor=middle fill=currentColor>${x[0]}</text>`).join("")}</svg>
+<p class=mu>Red dots = frustration. ${fx?"Green dashed line = improved journey.":""}</p></div>
+<div class=card><h3>${j[0]}</h3><p><b>Action:</b> ${j[1]}<br><b>Thinks:</b> “${j[2]}”<br><b>Emotion:</b> ${em(js)}/5 <button onclick="S.je[js]=Math.max(1,em(js)-1);save();V.journey()">−</button><button onclick="S.je[js]=Math.min(5,em(js)+1);save();V.journey()">+</button></p>
+<label>Pain point<textarea rows=2 id=jp>${p.p}</textarea></label><label>Opportunity<textarea rows=2 id=jo>${p.o}</textarea></label></div>
+<p><button onclick="J.forEach((x,i)=>S.jp[i]={p:x[4],o:x[5]});save();V.journey()">Fill all pain points and opportunities</button></p><p><b>Challenge:</b> users abandon checkout. Find the pain points, then apply improvements. <button class="btn pri" onclick="S.fix=S.fix?0:1;save();autodone('journey');V.journey()">${fx?"Show original":"Apply improvements"}</button></p>${dbtn("journey")}`;
+const sv=()=>{S.jp[js]={p:$("#jp").value,o:$("#jo").value};save()};$("#jp").oninput=$("#jo").oninput=sv};
+
+/* Wireframe */
+const DEF={Header:[0,0,720,60,"Logo      Search      Cart"],Nav:[0,60,720,40,"Home   Men   Women   Sale"],Sidebar:[0,100,150,360,"Filters"],Text:[0,0,200,30,"Heading text"],Button:[0,0,120,38,"Add to cart"],Image:[0,0,140,100,"Image"],Card:[0,0,170,200,"Product name\n$49"],Input:[0,0,240,38,"Search…"],Footer:[0,500,720,60,"About · Help · Contact"]};
+let sel=null,task="list",pv=0;const cnt=t=>S.wf.filter(o=>o.t==t).length;
+const TK=()=>({list:[["Header",cnt("Header")>0],["Search bar (Input)",cnt("Input")>0],["Category navigation",cnt("Nav")>0],["2+ product cards",cnt("Card")>=2],["Add-to-cart button",cnt("Button")>0],["Footer",cnt("Footer")>0]],login:[["Heading text",cnt("Text")>0],["2+ input fields",cnt("Input")>=2],["Login button",cnt("Button")>0]],checkout:[["Heading text",cnt("Text")>0],["3+ input fields",cnt("Input")>=3],["Pay button",cnt("Button")>0]]}[task]);
+function addEl(t,x,y){const d=DEF[t],n=S.wf.length;S.wf.push({t,x:x??(d[0]||170+(n*14)%300),y:y??(d[1]||120+(n*16)%300),w:d[2],h:d[3],txt:d[4],f:0});sel=S.wf.length-1;save();draw()}
+const pos=(n,o)=>{n.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;${o.f?"background:var(--ln)":""}`};
+function draw(){const cv=$("#cv");cv.innerHTML=S.wf.map((o,i)=>`<div class="el t-${o.t} ${i===sel?"sel":""}" data-i=${i}><span>${o.txt.replace(/</g,"&lt;")}</span>${i===sel?"<i class=rz></i>":""}</div>`).join("");
+cv.querySelectorAll(".el").forEach((n,i)=>pos(n,S.wf[i]));cv.className=pv?"pv":"";
+const o=S.wf[sel];$("#pp").innerHTML=o?`<b>${o.t}</b><label>Text<textarea id=ptx rows=2>${o.txt}</textarea></label><div class=g style="grid-template-columns:1fr 1fr">${["x","y","w","h"].map(k=>`<label>${k}<input type=number data-p=${k} value=${Math.round(o[k])}></label>`).join("")}</div><label><input type=checkbox id=pf ${o.f?"checked":""} style="width:auto"> Shaded</label><p><button onclick="S.wf.splice(sel,1);sel=null;save();draw()">Delete</button></p>`:`<span class=mu>Select an element to edit it. Press Delete to remove.</span>`;
+if(o){$("#ptx").oninput=e=>{o.txt=e.target.value;cv.children[sel].firstChild.textContent=o.txt;save()};$("#pf").onchange=e=>{o.f=e.target.checked?1:0;save();draw()};document.querySelectorAll("[data-p]").forEach(i=>i.onchange=()=>{o[i.dataset.p]=Math.max(0,+i.value);save();draw()})}
+const c=TK();$("#ck").innerHTML=c.map(x=>`<div class="ck ${x[1]?"y":""}">${x[0]}</div>`).join("");if(c.every(x=>x[1]))autodone("wire")}
+V.wire=()=>{main.innerHTML=head("Wireframing studio",45,"Drag parts in, move them, resize with the corner, edit text.")+
+`<div class=card>${Object.keys(DEF).map(t=>`<button draggable=true data-t=${t}>${t}</button>`).join(" ")} <button onclick="pv=!pv;draw()">Preview</button> <button onclick="if(confirm('Clear canvas?')){S.wf=[];sel=null;save();draw()}">Clear</button></div>
+<div class=g style="grid-template-columns:minmax(0,3fr) minmax(190px,1fr)"><div class=wrap><div id=cv></div></div><div><div class=card id=pp></div><div class=card><button class="btn ${task=="list"?"pri":""}" onclick="task='list';draw()">Product listing</button> <button class="btn ${task=="login"?"pri":""}" onclick="task='login';draw()">Login page</button> <button class="btn ${task=="checkout"?"pri":""}" onclick="task='checkout';draw()">Checkout</button><p><button class="btn pri" onclick="wfFill()">Auto-build this example</button></p><div id=ck style="margin-top:8px"></div></div></div></div>${dbtn("wire")}`;
+document.querySelectorAll("[data-t]").forEach(b=>{b.onclick=()=>addEl(b.dataset.t);b.ondragstart=e=>e.dataTransfer.setData("t",b.dataset.t)});
+const cv=$("#cv");cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),t=e.dataTransfer.getData("t");if(DEF[t])addEl(t,Math.round(e.clientX-r.left),Math.round(e.clientY-r.top))};
+cv.onpointerdown=e=>{const el=e.target.closest(".el");if(!el){sel=null;draw();return}
+const i=+el.dataset.i,o=S.wf[i],rz=e.target.classList.contains("rz"),sx=e.clientX,sy=e.clientY,b={...o};sel=i;draw();const n=cv.children[i];
+const mv=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;if(rz){o.w=Math.max(40,b.w+dx);o.h=Math.max(24,b.h+dy)}else{o.x=Math.max(0,b.x+dx);o.y=Math.max(0,b.y+dy)}pos(n,o)};
+const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);save();draw()};addEventListener("pointermove",mv);addEventListener("pointerup",up);e.preventDefault()};
+draw()};
+addEventListener("keydown",e=>{if(cur=="wire"&&sel!=null&&e.key=="Delete"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){S.wf.splice(sel,1);sel=null;save();draw()}});
+
+/* Usability */
+const U=[["Consistency","<button>Save</button> <button style='border-radius:20px;background:#fdd'>SUBMIT!</button> <a href=#>ok</a>","<button>Save</button> <button>Submit</button> <button>Cancel</button>","Same actions look and behave the same everywhere."],
+["Visibility of system status","<button onclick=\"this.blur()\">Save</button>","<button onclick=\"this.textContent='Saving…';setTimeout(()=>this.textContent='Saved ✓',900)\">Save</button>","Always tell users what is happening."],
+["Error prevention","<button style='background:#fdd'>Delete account</button>","<label><input type=checkbox onchange=\"this.parentNode.nextSibling.disabled=!this.checked\" style='width:auto'> I understand this cannot be undone</label><button disabled>Delete account</button>","Make mistakes hard to make."],
+["Clear feedback","<button onclick=\"this.nextSibling.textContent='Error 4021'\">Sign up</button><b class=bd></b>","<button onclick=\"this.nextSibling.textContent='Password needs 8+ characters'\">Sign up</button><b class=bd></b>","Say what went wrong and how to fix it."],
+["Simplicity","<input placeholder=Name> <input placeholder=Surname> <input placeholder=Fax> <input placeholder='Mother’s maiden name'> <input placeholder=Pager>","<input placeholder=Email> <input placeholder=Password> <button>Join</button>","Ask only for what you need."],
+["Recognition, not recall","<input placeholder='Type your 6-digit address code from memory'>","<select><option>12 Lake Rd (home)</option><option>8 Park St (work)</option></select>","Show options instead of making people remember."],
+["User control and freedom","<span id=ua>Item removed.</span>","<span>Item removed. <a href=# onclick=\"this.parentNode.textContent='Restored ✓';return false\">Undo</a></span>","Give an easy way out."]];
+V.usab=()=>{main.innerHTML=head("Usability principles",30,"Flip each card between Before and After, then try the buttons.")+U.map((u,i)=>`<div class=card><h3>${u[0]}</h3><button class=btn onclick="this.parentNode.querySelector('.b').hidden=0;this.parentNode.querySelector('.a').hidden=1">Before</button> <button class="btn pri" onclick="this.parentNode.querySelector('.a').hidden=0;this.parentNode.querySelector('.b').hidden=1;S.us[${i}]=1;save();if(Object.keys(S.us).length==7)autodone('usab')">After ${S.us[i]?"✓":""}</button>
+<div class="b bd" style="padding:10px">${u[1]}</div><div class="a gd" style="padding:10px" hidden>${u[2]}</div><span class=mu>${u[3]}</span></div>`).join("")+dbtn("usab")};
+
+/* Accessibility */
+const AC=[["fs","Text at least 18px",a=>a.fs>=18],["ct","Strong colour contrast",a=>a.ct],["lab","Form field has a label",a=>a.lab],["alt","Image has alt text",a=>a.alt],["btn","Button has a name",a=>a.btn],["foc","Keyboard focus is visible",a=>a.foc]];
+V.a11y=()=>{const a=S.a,t=k=>`S.a.${k}=!S.a.${k};save();V.a11y()`;
+main.innerHTML=head("Accessibility basics",25,"Fix the page so everyone can use it. Press Tab to test the keyboard.")+
+`<div class=g style="grid-template-columns:minmax(0,2fr) minmax(190px,1fr)"><div class="pg ${a.foc?"":"nf"}" style="font-size:${a.fs}px"><h3>Bloom Shop</h3><p style="color:${a.ct?"#333":"#cfcfcf"}">Free delivery over $50. Join for offers.</p>
+<div style="font-size:3em">🌸</div><small>alt text: ${a.alt?"Bouquet of pink flowers":"⚠ missing"}</small><br>${a.lab?"<label for=em style='color:#444'>Email address</label><br>":""}<input id=em placeholder="you@mail.com"> <button>⚙${a.btn?" Settings":""}</button></div>
+<div class=card><label>Font size ${a.fs}px<input type=range min=11 max=22 value=${a.fs} id=fs></label><p>${[["ct","Contrast"],["lab","Add label"],["alt","Add alt text"],["btn","Name button"],["foc","Show focus"]].map(x=>`<button class="btn ${a[x[0]]?"ok":""}" onclick="${t(x[0])}">${x[1]}</button>`).join(" ")}</p>
+${AC.map(c=>`<div class="ck ${c[2](a)?"y":""}">${c[1]}</div>`).join("")}<p class=mu>WCAG idea: text, contrast, names and keyboard access must work for everyone.</p>
+<button onclick="S.a={fs:18,ct:1,lab:1,alt:1,btn:1,foc:1};save();V.a11y()">Show accessible version</button> <button onclick="S.a={fs:11};save();V.a11y()">Reset</button></div></div>${dbtn("a11y")}`;
+$("#fs").oninput=e=>{S.a.fs=+e.target.value;save();const f=e.target.value;V.a11y();$("#fs").focus()};
+if(AC.every(c=>c[2](a)))autodone("a11y")};
+
+/* IA */
+const be=(f,i)=>{let j=i+1;while(j<f.length&&f[j][1]>f[i][1])j++;return j};
+function iaop(i,op){const f=S.ia,d=f[i][1],e=be(f,i);
+if(op=="u"){let p=i-1;while(p>=0&&f[p][1]>d)p--;if(p<0||f[p][1]<d)return;f.splice(p,0,...f.splice(i,e-i))}
+if(op=="d"){if(e>=f.length||f[e][1]<d)return;const n=be(f,e);f.splice(i,0,...f.splice(e,n-e))}
+if(op=="r"){if(i==0||f[i-1][1]<d||d>=2)return;for(let k=i;k<e;k++)f[k][1]++}
+if(op=="l"){if(d==0)return;for(let k=i;k<e;k++)f[k][1]--}
+save();V.ia()}
+V.ia=()=>{const f=S.ia,oi=f.findIndex(x=>x[0]=="Order history"),cl=f[oi][1]+1,ok=cl<=2;if(ok)autodone("ia");
+main.innerHTML=head("Navigation & information architecture",25,"Challenge: users cannot find their order history. Move it within 2 clicks of the home page.")+
+`<div class=g><div class=card><h3>Sitemap editor</h3>${f.map((x,i)=>`<div class=tr style="padding-left:${x[1]*20}px"><b>${x[0]}</b><button onclick="iaop(${i},'u')" aria-label=up>↑</button><button onclick="iaop(${i},'d')" aria-label=down>↓</button><button onclick="iaop(${i},'r')" aria-label=indent>→</button><button onclick="iaop(${i},'l')" aria-label=outdent>←</button></div>`).join("")}<p><button onclick="S.ia=IA0.map(x=>x.slice());save();V.ia()">Restart</button> <button class="btn pri" onclick="S.ia=IAS.map(x=>x.slice());save();V.ia()">Fill example solution</button></p></div>
+<div><div class=card><h3>Live menu preview</h3><div>${f.filter(x=>x[1]==0).map(x=>`<span class=chip style="cursor:default">${x[0]}</span>`).join("")}</div><ul>${f.map(x=>`<li style="margin-left:${x[1]*18}px;list-style:none;${x[0]=="Order history"?"color:var(--ac);font-weight:600":""}">${x[1]?"└ ":""}${x[0]}</li>`).join("")}</ul></div>
+<div class=card><b class="${ok?"gd":"bd"}">Order history: ${cl} click${cl>1?"s":""} from home ${ok?"✓":"(goal: 2 or fewer)"}</b><p class=mu>Before: Profile › Settings › Order history (3 clicks).</p></div></div></div>${dbtn("ia")}`};
+
+/* Interview */
+const Q=[["Basic","What is the difference between UI and UX?","UI is the visual layer: buttons, colour, type. UX is the whole experience of getting a task done. A beautiful UI can still have poor UX.","Looks versus experience."],["Basic","What is a user persona?","A research-based fictional user with goals, needs and frustrations, used to keep decisions user-centred.","One imaginary but realistic person."],["Basic","What is wireframing?","A low-fidelity layout sketch showing structure and content placement before colour and detail.","Boxes, no colour."],["Practical","How would you improve a confusing checkout page?","Remove steps and fields, show progress, use clear button labels, offer guest checkout, show costs early, give inline errors.","Reduce effort, add clarity."],["Practical","How would you design a login page for senior citizens?","Large text, high contrast, big tap targets, visible labels, show-password option, simple words, forgiving error messages.","Accessibility first."],["Scenario","Users abandon checkout. What do you do first?","Check data and talk to users to find where they drop off, map pain points, form a hypothesis, change one thing, test again.","Research before redesign."],["Basic","What is a prototype?","A clickable, interactive model of a design used to test flows and ideas before development.","Something you can click through."],["Basic","What is accessibility?","Designing so people with different abilities (vision, hearing, motor, cognitive) can use a product: contrast, labels, alt text, keyboard support.","Usable by everyone."],["Practical","What is information architecture?","How content is organised, grouped and labelled so people can find things, shown in sitemaps and navigation.","Organising and labelling."],["Practical","What is the purpose of Figma?","A collaborative tool for designing interfaces, wireframes and prototypes in the browser, with shared components.","Design and collaborate."],["Practical","Name three usability principles with an example each.","Consistency (same button style everywhere), visibility of status (a Saving message), error prevention (confirm before delete).","Pick from the usability heuristics."],["Scenario","Users cannot find their order history. What do you change?","Review analytics or run a card sort, move Orders to top-level navigation or the account menu, use a clear label, then test findability.","Findability."],["Scenario","A client wants a flashy design but users are confused. What do you say?","Show evidence (tests, drop-off data), explain that clarity drives their goals, and propose keeping the brand look while fixing structure and labels.","Use evidence, stay collaborative."],["Scenario","Text on a banner is hard to read. How do you fix it?","Check the contrast ratio, darken the text or add an overlay, increase size, and re-test on small screens.","Contrast and size."],["Scenario","Your form has a 40% drop-off. What would you test?","Fewer fields, inline validation, a progress indicator, optional fields marked, then A/B test the shorter version.","Fewer fields, clearer errors."],["Design challenge","Sketch a mobile login screen for a banking app. What elements and why?","Logo, clear heading, labelled email and password fields, show-password toggle, large Log in button, forgot-password link, biometric option, accessible errors.","Trust and simplicity."],["Design challenge","Redesign a product listing page to help shoppers decide faster.","Filters and sort, consistent cards with image, price and rating, visible Add to cart, breadcrumbs, and a helpful empty state.","Compare quickly."],["Design challenge","Design an onboarding flow for first-time users of a food app.","A short 3-step flow, ask location first, allow skip, show value early, save progress, and delay account creation.","Value before sign-up."]];
+V.quiz=()=>{main.innerHTML=head("Interview prep",20,"Write your own answer first. Sample answers unlock after you try.")+Q.map((q,i)=>{const a=S.ans[i]||{t:"",r:0};return `<div class=card><span class=mu>${q[0]}</span><h3>${q[1]}</h3><textarea rows=3 data-q=${i} placeholder="Your answer">${a.t}</textarea><p><button onclick="this.parentNode.nextSibling.hidden=0">Hint</button> <button class="btn pri" data-c=${i}>Check my answer</button> <button data-s=${i}>Fill sample answer</button></p><div class=mu hidden>Hint: ${q[3]}</div>${a.r?`<div class=gd><b>Sample answer:</b> ${q[2]}</div>`:`<div class=mu id=m${i}></div>`}</div>`}).join("")+dbtn("quiz");
+document.querySelectorAll("[data-q]").forEach(t=>t.oninput=()=>{S.ans[t.dataset.q]=Object.assign(S.ans[t.dataset.q]||{r:0},{t:t.value});save()});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=b.dataset.c,a=S.ans[i]||{t:"",r:0};if(a.t.trim().length<20){$("#m"+i).textContent="Write at least a couple of sentences first, then check.";return}a.r=1;S.ans[i]=a;save();if(Object.keys(S.ans).filter(k=>S.ans[k].r).length==Q.length)autodone("quiz");V.quiz()})};
+/* Figma simulator */
+const esc=s=>String(s??"").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const FPR={"Logo placeholder":{k:"rect",x:130,y:60,w:100,h:100,fill:"#cbd5e1",r:50,txt:"Logo"},"Welcome text":{k:"text",x:40,y:180,w:280,h:32,fs:22,fill:"#1c2230",txt:"Welcome back"},"Email input":{k:"rect",x:40,y:240,w:280,h:44,fill:"#e8ecf3",r:8,txt:"Email"},"Password input":{k:"rect",x:40,y:300,w:280,h:44,fill:"#e8ecf3",r:8,txt:"Password"},"Login button":{k:"rect",x:40,y:370,w:280,h:46,fill:"#3347d6",r:8,txt:"Log in",tc:"#fff"},"Forgot password":{k:"text",x:40,y:436,w:200,h:20,fs:13,fill:"#3347d6",txt:"Forgot password?"},"Register link":{k:"text",x:40,y:470,w:240,h:20,fs:13,fill:"#3347d6",txt:"New here? Register"}};
+let fsel=[],fz=1,ft="select",fpv=0;const FP=()=>S.fg.pg[S.fg.p];
+function fadd(k,pre,n){const m=FP().length%6*12,d={k,n:n||k[0].toUpperCase()+k.slice(1),x:k=="frame"?20:40+m,y:k=="frame"?20:40+m,w:k=="frame"?320:200,h:k=="frame"?560:k=="text"?28:44,fill:k=="frame"?"#ffffff":k=="text"?"#1c2230":"#e5e7eb",r:k=="frame"?16:k=="rect"?8:0,fs:16,txt:k=="text"?"Text":""};FP().push(Object.assign(d,pre||{}));fsel=[FP().length-1];save();fdraw()}
+function ftb(){$("#ftb").innerHTML=[["select","Select"],["move","Move"]].map(t=>`<button class="btn ${ft==t[0]?"pri":""}" onclick="ft='${t[0]}';ftb()">${t[1]}</button>`).join(" ")+` <button onclick="fadd('frame')">Frame</button> <button onclick="fadd('rect')">Rectangle</button> <button onclick="fadd('text')">Text</button> <button onclick="fz=Math.max(.5,fz-.25);fcanvas()">Zoom −</button> <button onclick="fz=Math.min(2,fz+.25);fcanvas()">Zoom +</button> <button class="btn ${fpv?"pri":""}" onclick="fpv=!fpv;fdraw();ftb()">Preview</button> <span class=mu>Tip: Move tool drags; shift-click layers to multi-select.</span>`}
+function fcanvas(){const a=FP(),c=$("#fc");c.style.transform=`scale(${fz})`;c.className=fpv?"pvf":"";c.innerHTML=a.map((o,i)=>`<div class="fe${fsel.includes(i)&&!fpv?" fs":""}" data-i=${i} style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;background:${o.k=="text"?"none":o.fill};border-radius:${o.r}px;font-size:${o.fs}px;color:${o.tc||(o.k=="text"?o.fill:"#1c2230")};${o.k=="frame"?"box-shadow:0 0 0 1px #cbd5e1;":""}">${esc(o.txt)}</div>`).join("");
+$("#fl").innerHTML=a.map((o,i)=>`<button class="${fsel.includes(i)?"btn pri":""}" data-l=${i} style="display:block;width:100%;text-align:left;margin:2px 0">${o.g?"▣ ":""}${esc(o.n)}</button>`).reverse().join("")||"<span class=mu>No layers yet</span>";
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=e=>{const i=+b.dataset.l;fsel=e.shiftKey?(fsel.includes(i)?fsel.filter(x=>x!=i):[...fsel,i]):[i];fdraw()});
+const all=S.fg.pg.flat(),ck=[["Frame (phone screen)",all.some(o=>o.k=="frame")]].concat([["Logo placeholder",/logo/i],["Welcome text",/welcome/i],["Email input",/email/i],["Password input",/^(?!.*forgot).*password/i],["Login button",/log ?in/i],["Forgot password link",/forgot/i],["Registration link",/regist|sign ?up/i]].map(x=>[x[0],all.some(o=>x[1].test(o.n))]));
+$("#fk").innerHTML="<b>Exercise: mobile login</b>"+ck.map(x=>`<div class="ck ${x[1]?"y":""}">${x[0]}</div>`).join("");if(ck.every(x=>x[1]))autodone("figma")}
+function finsp(){const a=FP(),o=a[fsel[0]];$("#fi").innerHTML=o?`<b>${fsel.length>1?fsel.length+" selected (editing first)":"Properties"}</b>`+[["n","Name","text"],["txt","Text","text"],["x","X","number"],["y","Y","number"],["w","Width","number"],["h","Height","number"],["r","Radius","number"],["fs","Font size","number"],["fill","Fill","color"]].map(f=>`<label>${f[1]}<input type=${f[2]} data-f=${f[0]} value="${esc(o[f[0]])}" ${f[2]=="color"?"style='padding:0;height:30px'":""}></label>`).join("")+`<p><button data-a=ctr>Center in page</button> <button data-a=stk>Stack evenly</button> <button data-a=grp>Group</button> <button data-a=ung>Ungroup</button> <button data-a=del>Delete</button></p>`:"<span class=mu>Select a layer or shape.</span>";
+document.querySelectorAll("[data-f]").forEach(i=>i.oninput=()=>{const k=i.dataset.f,v=i.type=="number"?+i.value:i.value;fsel.forEach(j=>a[j][k]=v);save();fcanvas()});
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const s=fsel.map(j=>a[j]),fr=a.find(x=>x.k=="frame")||{x:0,w:360},t=b.dataset.a;
+if(t=="ctr")s.forEach(o=>o.x=fr.x+Math.round((fr.w-o.w)/2));
+if(t=="stk"){s.sort((p,q)=>p.y-q.y);let y=s[0].y;s.forEach(o=>{o.y=y;y+=o.h+16})}
+if(t=="grp"){const g=Date.now();s.forEach(o=>o.g=g)}if(t=="ung")s.forEach(o=>delete o.g);
+if(t=="del"){const gs=new Set(s.map(o=>o.g).filter(Boolean));S.fg.pg[S.fg.p]=a.filter((o,i)=>!fsel.includes(i)&&!(o.g&&gs.has(o.g)));fsel=[]}
+save();fdraw()})}
+function fdraw(){fcanvas();finsp()}
+V.figma=()=>{S.fg=S.fg||{p:0,pg:[[],[]]};fsel=[];
+main.innerHTML=head("Figma familiarity",20,"A simplified design workspace. Build a mobile login screen.")+`<div class=card id=ftb></div><div class="g f3" style="grid-template-columns:170px minmax(0,1fr) 200px"><div><div class=card><b>Pages</b><br>${[0,1].map(i=>`<button class="btn ${S.fg.p==i?"pri":""}" onclick="S.fg.p=${i};save();V.figma()">Page ${i+1}</button>`).join(" ")}</div><div class=card><b>Layers</b><div id=fl></div></div><div class=card><b>Components</b><button class="btn pri" onclick="figFill()" style="display:block;width:100%;margin:4px 0;font-size:12px">Build whole login screen</button>${Object.keys(FPR).map(k=>`<button data-pr="${k}" style="display:block;width:100%;margin:3px 0;text-align:left;font-size:12px">${k}</button>`).join("")}</div></div><div class=wrap style="height:640px"><div id=fc style="position:relative;width:400px;height:620px;transform-origin:0 0"></div></div><div><div class=card id=fi></div><div class=card id=fk></div></div></div>${dbtn("figma")}`;
+document.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const p=FPR[b.dataset.pr];fadd(p.k,p,b.dataset.pr)});
+const c=$("#fc");c.onpointerdown=e=>{const el=e.target.closest(".fe");if(!el){fsel=[];fdraw();return}const i=+el.dataset.i,a=FP();if(e.shiftKey)fsel=fsel.includes(i)?fsel.filter(x=>x!=i):[...fsel,i];else if(!fsel.includes(i))fsel=[i];
+const ids=new Set(fsel);fsel.forEach(j=>{if(a[j].g)a.forEach((o,k)=>{if(o.g==a[j].g)ids.add(k)})});fdraw();if(ft!="move")return;
+const sx=e.clientX,sy=e.clientY,st=[...ids].map(k=>[k,a[k].x,a[k].y]);
+const mv=v=>{st.forEach(([k,x,y])=>{a[k].x=Math.round(x+(v.clientX-sx)/fz);a[k].y=Math.round(y+(v.clientY-sy)/fz)});fcanvas()};
+const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);save();finsp()};addEventListener("pointermove",mv);addEventListener("pointerup",up);e.preventDefault()};
+ftb();fdraw()};
+
+/* Theory + one-click fills */
+const TH={uiux:["UI (user interface) is what you see: colours, buttons and text. UX (user experience) is how it feels to finish a task: easy or frustrating.","A restaurant: UI is the decor and menu design. UX is how quickly you are seated, order and pay.",["UI problem = looks (low contrast, mixed fonts)","UX problem = flow (too many steps, cannot find things)","Both = unclear labels, tiny buttons"],"Click through Version A and B, then sort the six problems."],
+persona:["A persona is a made-up person who represents a group of real users. It reminds designers who they are designing for.","A tailor measures each customer first. A persona is the measurement of your typical user.",["Goals = what they want","Needs = what the design must give them","Frustrations = what annoys them","Tech familiarity = how comfortable they are with apps"],"Pick a sample user, edit the fields and watch the card update. Press Fill complete example if you are stuck."],
+journey:["A journey map shows every step a user takes to reach a goal, and how they feel at each step.","Buying a phone online: seeing an ad, searching, choosing, paying, waiting for delivery.",["Stage = one step of the journey","Pain point = where the user struggles","Opportunity = how design can fix it","Emotion line = high is happy, low is frustrated"],"Click each dot, read the pain point, then press Apply improvements to see the better journey."],
+wire:["A wireframe is a simple black-and-white layout sketch. It shows where things go, not how they look.","An architect’s floor plan before a house is built.",["Header = top bar with logo and search","Nav = menu links","Card = box showing one product","CTA button = the main action, like Add to cart"],"Click or drag parts onto the canvas, move and resize them. Press Auto-build this example to see a finished one."],
+usab:["Usability means how easy and pleasant a product is to use. The principles are proven rules that prevent common mistakes.","A door that clearly says push or pull, versus one that confuses everyone.",["Consistency = same things look the same","Status = tell users what is happening","Error prevention = stop mistakes before they happen","Feedback = explain results clearly","Simplicity = less is more","Recognition = show options, do not make users remember","Control = allow undo"],"Open each card, compare Before and After, and try the buttons."],
+a11y:["Accessibility means people with different abilities, such as poor eyesight or keyboard-only use, can use your design.","A ramp next to the stairs also helps parents with prams and delivery workers.",["Contrast = text stands out from the background","Label = names a form field","Alt text = describes an image for screen readers","Focus outline = shows where the keyboard is"],"Fix each of the six problems, or press Show accessible version to see the answer."],
+ia:["Information architecture (IA) is how a website’s pages are grouped and named so people can find things quickly.","A supermarket: milk is in dairy, not next to shoes.",["Sitemap = tree of all pages","Navigation = menu built from the sitemap","Depth = clicks needed to reach a page"],"Move Order history so it takes 2 clicks or fewer. Use the arrows to move and nest items, or press Fill example solution."],
+figma:["Figma is a free online tool where designers build screens, wireframes and clickable prototypes. This workspace copies its basic ideas.","Like Photoshop and PowerPoint combined, for app screens.",["Frame = a screen (phone, web page)","Layer = every shape or text, listed on the left","Inspector = right panel to change size, colour and text","Group = move several layers together"],"Press Build whole login screen to see it done, then edit it. Use the Move tool to drag."],
+quiz:["Interviewers ask basic questions about concepts, practical ones about how you would work, and scenarios about real problems.","Think of it as explaining your design thinking to a new teammate.",["Answer in simple words","Give a small example","Say what you would do and why"],"Write your own answer first, use the hint if stuck, or press Fill sample answer to see a model response."],
+final:["This brings everything together: understand the user, find problems, plan the structure, design screens and check accessibility.","A junior designer’s first real project at a company.",["Persona = who","Journey = where it hurts","Sitemap = structure","Wireframes = layouts","Accessibility = usable by everyone"],"Finish the topics, build both wireframes and save them below, then write your decisions. Fill example explanation shows a model."]};
+const th=id=>{const t=TH[id];return t?`<details class=card open><summary><b>Simple explanation</b></summary><p>${t[0]}</p><p><b>Real-life example:</b> ${t[1]}</p><ul>${t[2].map(x=>`<li>${x}</li>`).join("")}</ul><p><b>What to do here:</b> ${t[3]}</p></details>`:""};
+const IAS=[["Home",0],["Products",0],["Electronics",1],["Fashion",1],["Accessories",1],["Cart",0],["Support",0],["Profile",0],["Order history",1],["Settings",1],["Addresses",1]];
+const FEX="The user is Kavya, a busy tester who orders dinner on her phone after work. Journey mapping showed checkout was the biggest pain point because of hidden fees and long forms, so I added guest checkout and showed the total early. The sitemap now puts order history under Profile so it takes two clicks. The wireframes use clear labels, consistent buttons and a simple checkout with three fields. For accessibility I used strong contrast, larger text, field labels, alt text and visible keyboard focus.";
+function wfFill(){const m={list:[["Header",0,0,720,60,"Bloom Shop      Search      Cart"],["Input",200,12,300,36,"Search products…"],["Nav",0,60,720,40,"Men   Women   Kids   Sale"],["Card",30,130,200,230,"Product image\nShirt\n$29"],["Card",260,130,200,230,"Product image\nShoes\n$59"],["Card",490,130,200,230,"Product image\nBag\n$39"],["Button",30,370,200,38,"Add to cart"],["Button",260,370,200,38,"Add to cart"],["Button",490,370,200,38,"Add to cart"],["Footer",0,500,720,60,"About · Help · Contact"]],login:[["Text",260,60,200,30,"Welcome back"],["Input",240,120,240,38,"Email"],["Input",240,170,240,38,"Password"],["Button",240,225,240,40,"Log in"],["Text",240,280,200,24,"Forgot password?"],["Text",240,310,200,24,"New here? Register"]],checkout:[["Header",0,0,720,60,"Bloom Shop      Secure checkout"],["Text",40,90,260,30,"Delivery details"],["Input",40,130,300,38,"Full name"],["Input",40,180,300,38,"Address"],["Input",40,230,300,38,"Phone"],["Text",40,290,360,30,"Order total: $127 (delivery included)"],["Button",40,340,200,42,"Pay now"],["Footer",0,500,720,60,"About · Help · Contact"]]}[task];
+if(S.wf.length&&!confirm("Replace the canvas with the example?"))return;S.wf=m.map(a=>({t:a[0],x:a[1],y:a[2],w:a[3],h:a[4],txt:a[5],f:0}));sel=null;save();draw()}
+function figFill(){if(FP().length&&!confirm("Replace this page with the example login screen?"))return;S.fg.pg[S.fg.p]=[];fadd("frame",{},"Login screen");Object.keys(FPR).forEach(k=>fadd(FPR[k].k,FPR[k],k));fsel=[];save();fdraw()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const i=b.dataset.s;S.ans[i]={t:Q[i][2],r:(S.ans[i]||{}).r||0};save();const t=document.querySelector(`[data-q="${i}"]`);if(t)t.value=Q[i][2]});
+/* Final challenge */
+const wfh=a=>a.map(o=>`<div class="el t-${o.t}" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px"><span>${esc(o.txt)}</span></div>`).join("");
+const LI=a=>["Header","Input","Nav","Card","Button","Footer"].every(t=>a.some(o=>o.t==t))&&a.filter(o=>o.t=="Card").length>=2;
+const CO=a=>a.filter(o=>o.t=="Input").length>=3&&a.some(o=>o.t=="Button")&&a.some(o=>o.t=="Text");
+V.final=()=>{S.snap=S.snap||{};const li=LI(S.snap.li||[]),co=CO(S.snap.co||[]),d=S.done,fe=S.fe||"";
+const st=[["1. Create a persona",d.persona],["2. Map the user journey",d.journey],["3. Identify usability problems",d.usab],["4. Build the sitemap",d.ia],["5. Product listing wireframe (saved below)",li],["6. Checkout wireframe: 3+ inputs, text, button (saved below)",co],["7. Check accessibility",d.a11y],["8. Explain your decisions (150+ characters)",fe.length>=150]];
+const cr=[["Problem understanding",(!!d.journey+!!d.usab)/2],["User-centric thinking",(!!d.persona+/user|persona/i.test(fe))/2],["Layout and structure",(li+co)/2],["Usability",(!!d.ia+!!d.usab)/2],["Accessibility",(!!d.a11y+/contrast|label|alt|keyboard|font/i.test(fe))/2],["Design explanation",Math.min(1,fe.length/300)]],sc=Math.round(cr.reduce((s,c)=>s+c[1],0)/6*100);
+const box=a=>`<div style="width:324px;max-width:100%;height:252px;overflow:hidden;border:1px solid var(--ln)"><div style="position:relative;width:720px;height:560px;transform:scale(.45);transform-origin:0 0;background:var(--sf)">${wfh(a)}</div></div>`;
+main.innerHTML=head("Final design challenge",10,"You are a junior designer improving an e-commerce shopping experience.")+`<div class=g><div class=card><h3>Checklist</h3>${st.map(x=>`<div class="ck ${x[1]?"y":""}">${x[0]}</div>`).join("")}<p class=mu>Build a wireframe in Wireframing, then save it here.</p><button onclick="S.snap.li=JSON.parse(JSON.stringify(S.wf));save();V.final()">Save canvas as listing</button> <button onclick="S.snap.co=JSON.parse(JSON.stringify(S.wf));save();V.final()">Save canvas as checkout</button></div>
+<div class=card><h3>Assessment: ${sc}/100</h3>${cr.map(c=>`<div>${c[0]}<div class=bar><i style="width:${c[1]*100}%"></i></div></div>`).join("")}</div></div>
+<div class=card><h3>Explain your design decisions</h3><p><button onclick="S.fe=FEX;save();V.final()">Fill example explanation</button></p><textarea id=fe rows=5 placeholder="Who is the user? What problems did you find? Why this layout, labels and contrast choices?">${esc(fe)}</textarea></div>
+<h2>Preview</h2><div class=g><div class=card>${pcard()}</div><div class=card><b>Listing</b>${box(S.snap.li||[])}</div><div class=card><b>Checkout</b>${box(S.snap.co||[])}</div></div>${dbtn("final")}`;
+$("#fe").onchange=e=>{S.fe=e.target.value;save();V.final()};if(st.every(x=>x[1]))autodone("final")};
+go();
+</script></body></html>
